@@ -1,0 +1,7 @@
+# Teach FinAgent new wording WITHOUT AI. One line per label:  exact label as printed in the report,category
+# Categories: revenue, cogs, gross_profit, rnd, sga, employee, other_opex, total_opex, ebit, interest_expense,
+# interest_income, other_income, pretax, tax, net_income, eps_basic, eps_diluted, shares_basic, shares_diluted,
+# cash, securities, receivables, inventory, ppe, total_assets, payables, debt, total_liabilities, equity,
+# total_liab_equity, da, sbc, cfo, capex, cfi, dividends, buybacks, cff, net_change_cash
+# Example:
+Turnover from contracts with customers,revenue

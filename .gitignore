@@ -1,0 +1,14 @@
+config.ini
+runtime/
+models/
+.venv/
+build/
+dist/
+FinAgent_EXE/
+*.spec
+__pycache__/
+input/*
+output/*
+logs/*
+!*/.keep
+research/data/

@@ -1,0 +1,21 @@
+name: tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r app/requirements.txt
+      - run: python app/selftest.py --fast --india
+  windows-setup:            # runs the same SETUP.bat a user double-clicks
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: SETUP.bat /quiet
+        shell: cmd
+      - run: if not exist runtime\python\python.exe exit /b 1
+        shell: cmd

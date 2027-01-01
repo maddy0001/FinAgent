@@ -1,0 +1,146 @@
+{
+ "rows": 22259,
+ "companies": 3826,
+ "train": 12124,
+ "test": 6922,
+ "india": 755,
+ "india_companies": 382,
+ "risks": {
+  "sales_fall": {
+   "label": "Sales fall next year",
+   "us": {
+    "n": 6922,
+    "events": 2201,
+    "auc": 0.659,
+    "said": 0.307,
+    "happened": 0.318,
+    "brier": 0.2029,
+    "brier_guess": 0.217,
+    "top_quarter_happened": 0.5,
+    "bottom_quarter_happened": 0.202
+   },
+   "india": {
+    "n": 755,
+    "events": 105,
+    "auc": 0.683,
+    "said": 0.228,
+    "happened": 0.139,
+    "brier": 0.1226,
+    "brier_guess": 0.1473,
+    "top_quarter_happened": 0.249,
+    "bottom_quarter_happened": 0.058
+   }
+  },
+  "loss": {
+   "label": "A loss next year",
+   "us": {
+    "n": 4906,
+    "events": 647,
+    "auc": 0.742,
+    "said": 0.13,
+    "happened": 0.132,
+    "brier": 0.1029,
+    "brier_guess": 0.1145,
+    "top_quarter_happened": 0.294,
+    "bottom_quarter_happened": 0.041
+   },
+   "india": {
+    "n": 721,
+    "events": 11,
+    "auc": 0.801,
+    "said": 0.095,
+    "happened": 0.015,
+    "brier": 0.0247,
+    "brier_guess": 0.0276,
+    "top_quarter_happened": 0.039,
+    "bottom_quarter_happened": 0.0
+   }
+  },
+  "cash_out": {
+   "label": "Operations use up cash next year",
+   "us": {
+    "n": 5936,
+    "events": 459,
+    "auc": 0.777,
+    "said": 0.062,
+    "happened": 0.077,
+    "brier": 0.0647,
+    "brier_guess": 0.0717,
+    "top_quarter_happened": 0.192,
+    "bottom_quarter_happened": 0.012
+   },
+   "india": {
+    "n": 697,
+    "events": 42,
+    "auc": 0.752,
+    "said": 0.032,
+    "happened": 0.06,
+    "brier": 0.0552,
+    "brier_guess": 0.0566,
+    "top_quarter_happened": 0.154,
+    "bottom_quarter_happened": 0.017
+   }
+  },
+  "profit_fall": {
+   "label": "Operating profit falls next year",
+   "us": {
+    "n": 5200,
+    "events": 2459,
+    "auc": 0.56,
+    "said": 0.441,
+    "happened": 0.473,
+    "brier": 0.2477,
+    "brier_guess": 0.2498,
+    "top_quarter_happened": 0.569,
+    "bottom_quarter_happened": 0.42
+   },
+   "india": {
+    "n": 726,
+    "events": 194,
+    "auc": 0.578,
+    "said": 0.441,
+    "happened": 0.267,
+    "brier": 0.2237,
+    "brier_guess": 0.229,
+    "top_quarter_happened": 0.335,
+    "bottom_quarter_happened": 0.198
+   }
+  }
+ },
+ "growth": {
+  "us": {
+   "n": 6922,
+   "error_model": 0.1278,
+   "error_repeat_last_year": 0.177,
+   "inside_80_range": 0.793,
+   "profit_inside_80_range": 0.751,
+   "interest_not_covered": {
+    "n": 2663,
+    "events": 306,
+    "auc": 0.78,
+    "said": 0.099,
+    "happened": 0.115
+   }
+  },
+  "india_2026": {
+   "n": 371,
+   "error_model": 0.1105,
+   "error_repeat_last_year": 0.1444,
+   "inside_80_range": 0.811,
+   "profit_inside_80_range": 0.801,
+   "interest_not_covered": {
+    "n": 347,
+    "events": 3,
+    "auc": 0.915,
+    "said": 0.056,
+    "happened": 0.009
+   }
+  }
+ },
+ "three_years": {
+  "n": 5227,
+  "inside_80_range": 0.799,
+  "typical_error": 0.223,
+  "typical_error_repeat_growth": 0.427
+ }
+}

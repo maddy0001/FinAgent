@@ -1,0 +1,8 @@
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const post=(u,b={})=>fetch(u,{method:'POST',headers:{'X-FinAgent':window.FA_TOKEN,'Content-Type':'application/json'},body:JSON.stringify(b)}).then(r=>r.json());
+const OFF='FinAgent is not running any more. Double-click START.bat to open it again.';
+try{const t=localStorage.getItem('finagent:theme');if(t)document.documentElement.dataset.theme=t}catch{}
+const ok='<svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="var(--good)"/><path d="M5 10.5l3.2 3.2L15 7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>',wn='<svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="var(--warn)"/><path d="M10 5.5v5.5M10 14v.2" stroke="#191919" stroke-width="2" stroke-linecap="round"/></svg>';
+$('#theme').onclick=()=>{const r=document.documentElement,n=r.dataset.theme==='dark'?'light':'dark';r.dataset.theme=n;try{localStorage.setItem('finagent:theme',n)}catch{}};
+$('#quit').onclick=async()=>{await post('/api/quit').catch(()=>{});document.body.innerHTML='<div class="wrap"><h1>FinAgent is closed</h1><p class="mut" style="margin-top:8px">You can close this tab. Double-click START.bat to open it again.</p></div>'};
+const link=id=>'/report/'+String(id).split('/').map(encodeURIComponent).join('/'),day=w=>{const[d,t]=String(w).split(' '),[y,m,x]=d.split('-');return `${+x} ${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m-1]} ${y}, ${t||''}`};

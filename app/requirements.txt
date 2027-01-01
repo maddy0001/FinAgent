@@ -1,0 +1,4 @@
+# PyMuPDF 1.27+ pulls in about 200 MB of extras this tool does not use
+pymupdf>=1.24,<1.27
+openpyxl>=3.1,<4
+requests>=2.31,<3
