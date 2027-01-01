@@ -211,6 +211,8 @@ class H(BaseHTTPRequestHandler):
         for k, v in {"Content-Type": ctype + ("; charset=utf-8" if "pdf" not in ctype and "sheet" not in ctype else ""), "Content-Length": str(len(body)), "Cache-Control": "no-store",
                      "X-Content-Type-Options": "nosniff", "X-Frame-Options": "DENY", "Referrer-Policy": "no-referrer", **(extra or {})}.items():
             self.send_header(k, v)
+        if self.close_connection:
+            self.send_header("Connection", "close")      # without this, the next request may go out on a connection that is about to close
         self.end_headers()
         try:
             self.wfile.write(body)
@@ -246,17 +248,26 @@ class H(BaseHTTPRequestHandler):
             return self.reply((ROOT / "GUIDE.pdf").read_bytes(), "application/pdf")
         return self.reply("Not found", "text/plain", 404)
 
+    def skip(self, size):
+        """Before a refusal: read what was sent (at most 1 MB, 2 seconds). Closing with unread data can cut the connection before the answer arrives."""
+        self.close_connection = True
+        try:
+            self.connection.settimeout(2)
+            self.rfile.read(max(0, min(size, 1 << 20)))
+        except OSError:
+            pass
+
     def do_POST(self):
         size = int(self.headers.get("Content-Length") or 0)
         if not self.ours() or not secrets.compare_digest(self.headers.get("X-FinAgent", ""), TOKEN):
-            self.close_connection = True
+            self.skip(size)
             return self.reply({"error": "Not allowed. Reload the page."}, code=403)
         u = urlparse(self.path)
         try:
             if u.path == "/api/upload":
                 return self.reply(self.upload(parse_qs(u.query).get("name", ["report.pdf"])[0], size))
             if size > 200_000:
-                self.close_connection = True
+                self.skip(size)
                 return self.reply({"error": "Too large"}, code=413)
             b = json.loads(self.rfile.read(size) or b"{}")
             self.reply(self.act(u.path, b))
@@ -265,7 +276,7 @@ class H(BaseHTTPRequestHandler):
 
     def upload(self, name, size):
         if not 0 < size <= MAX_PDF:
-            self.close_connection = True
+            self.skip(size)
             return {"error": "The file is empty or larger than 400 MB."}
         INPUT.mkdir(exist_ok=True)
         tmp = INPUT / f"upload_{secrets.token_hex(4)}.tmp"

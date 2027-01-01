@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CFG = ROOT / "config.ini"
 LOCAL_PORT = 11435                      # our own engine: does not clash with an Ollama you already use (11434)
 
-APP_VERSION = "5.1"
+APP_VERSION = "5.1.1"
 VERSIONS = {
     "fast": {"no": 1, "name": "Fast", "tag": "No AI. Rules and arithmetic only.", "adds": "All figures, charts, checks and working papers",
              "where": "Everything stays on this PC", "speed": "About 10 seconds", "needs": "Nothing extra"},

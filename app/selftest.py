@@ -327,7 +327,7 @@ def app_tests():
         s = requests.Session(); s.trust_env = False
         u = f"http://127.0.0.1:{srv.server_port}"
         res.append(("page opens", "Choose a version" in s.get(u + "/").text))
-        res.append(("another site is refused", s.get(u + "/", headers={"Host": "example.com"}).status_code == 403 and s.post(u + "/api/state", json={}).status_code == 403))
+        res.append(("another site is refused", s.get(u + "/", headers={"Host": "example.com"}).status_code == 403 and all(s.post(u + "/api/state", json={}).status_code == 403 for _ in range(50))))
         res.append(("only PDFs are accepted", "not a PDF" in s.post(u + "/api/upload?name=x.pdf", data=b"hello", headers={"X-FinAgent": web.TOKEN}).text))
         res.append(("files outside the folder stay closed", s.get(u + "/pdf/..%5C..%5Cconfig.ini").status_code == 404))
     finally:
