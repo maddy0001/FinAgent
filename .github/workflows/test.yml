@@ -19,3 +19,10 @@ jobs:
         shell: cmd
       - run: if not exist runtime\python\python.exe exit /b 1
         shell: cmd
+      - name: Show why the setup failed
+        if: failure()
+        shell: pwsh
+        run: |
+          $t = foreach ($f in 'logs/doctor_report.txt', 'logs/setup.log') { if (Test-Path $f) { "== $f"; Get-Content $f -Tail 40 -Encoding utf8 } }
+          $t
+          "::error title=Why the setup failed::" + (($t -join "`n") -replace '%', '%25' -replace "`n", '%0A')
